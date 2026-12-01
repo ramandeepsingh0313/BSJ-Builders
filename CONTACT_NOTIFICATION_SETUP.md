@@ -7,7 +7,7 @@ The Contact form uses Resend as its primary delivery channel. A submission is ac
 1. Create a Resend account and verify the sender domain.
 2. Create an API key with email-send permission.
 3. Set `RESEND_API_KEY`, `INQUIRY_FROM_EMAIL`, and `INQUIRY_NOTIFICATION_EMAIL` in the deployment environment.
-4. Confirm the recipient address is active before using it. Do not assume `projects@bsjbuilders.in` is active without business confirmation.
+4. Confirm the recipient address is active before using it. The confirmed BSJ notification recipient is `bsjbuilders13@gmail.com`.
 
 `INQUIRY_FROM_EMAIL` must use a domain verified in Resend, for example `BSJ Builders <inquiries@your-verified-domain.com>`.
 

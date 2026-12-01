@@ -2,6 +2,7 @@
 import { useId, useState, type FormEvent } from "react";
 import { ArrowRight, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { contactInfo } from "@/lib/contact-info";
 
 export function EstimatePanel() {
   const id = useId();
@@ -13,7 +14,7 @@ export function EstimatePanel() {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const body = `Name: ${String(data.get("name"))}\nMobile: ${String(data.get("phone"))}\nProject: ${project === "residential" ? "Luxury Kothi / Villa" : "Commercial build"}\nRegion: Sangrur & Immediate Malwa Belt\nBuilt-up area: ${area.toLocaleString("en-IN")} sq. ft.\n\nPlease contact me to arrange a site audit and a detailed quotation.`;
-    window.location.href = `mailto:projects@bsjbuilders.in?subject=${encodeURIComponent("BSJ Builders — Site audit enquiry")}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${contactInfo.email}?subject=${encodeURIComponent("BSJ Builders — Site audit enquiry")}&body=${encodeURIComponent(body)}`;
     setStatus("Your email app has been requested to open an enquiry draft. Review and send it there. Nothing has been submitted by this website.");
   }
   return <div className="estimate-panel" data-section-reveal>
@@ -21,7 +22,7 @@ export function EstimatePanel() {
       <h2 id="estimate-heading" className="home-heading" data-split-heading>Get an instant estimate for your residential or commercial build</h2>
       <p>Select your structural requirements to generate an approximate civil budget range benchmarked for Punjab standards.</p>
     </div>
-    <form action="mailto:projects@bsjbuilders.in" method="post" encType="text/plain" onSubmit={requestEstimate}>
+    <form action={`mailto:${contactInfo.email}`} method="post" encType="text/plain" onSubmit={requestEstimate}>
       <div className="estimate-fields">
         <div><label htmlFor={`${id}-project`}>Project typology</label><select id={`${id}-project`} value={project} onChange={event=>setProject(event.target.value)}><option value="residential">Luxury Kothi / Villa (Turnkey Full Finish)</option><option value="commercial">Commercial build — detailed quotation</option></select></div>
         <div><label htmlFor={`${id}-region`}>Site region in Punjab</label><select id={`${id}-region`}><option>Sangrur &amp; Immediate Malwa Belt</option></select></div>
@@ -41,7 +42,7 @@ export function EstimatePanel() {
         <div><label htmlFor={`${id}-phone`}>Direct mobile / WhatsApp</label><input id={`${id}-phone`} name="phone" type="tel" autoComplete="tel" inputMode="tel" placeholder="+91" required pattern="[+]?[0-9 ]{10,20}" maxLength={20} /></div>
         <Button type="submit" className="home-button">Request site audit <ArrowRight size={17} aria-hidden="true" /></Button>
       </div>
-      <p className="enquiry-help">Opens your email app with an enquiry draft. You choose when to send. Or <a href="mailto:projects@bsjbuilders.in">email us directly</a>.</p>
+      <p className="enquiry-help">Opens your email app with an enquiry draft. You choose when to send. Or <a href={`mailto:${contactInfo.email}`}>email us directly</a>.</p>
       <p role="status" className="enquiry-status">{status}</p>
     </form>
   </div>;

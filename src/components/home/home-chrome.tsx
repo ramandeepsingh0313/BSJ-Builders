@@ -4,6 +4,7 @@ import { navigation } from "@/lib/navigation";
 import { ArrowUpRight, Building2, Phone, Mail, MapPin, Clock } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
+import { contactInfo } from "@/lib/contact-info";
 
 const links = [
   ["#home", "Home"], ["/about", "About Us"], ["/services", "Services"],
@@ -49,12 +50,12 @@ export function HomeFooter({ innerPage = false }: { innerPage?: boolean } = {}) 
         <div className="footer-column footer-contact"><h2>Regional headquarters</h2><address>
           <p><MapPin size={15} aria-hidden="true" /><span>BSJ Tower, Opp. District Administrative Complex, Sangrur, Punjab 148001</span></p>
           <a href="tel:+918544960313"><Phone size={15} aria-hidden="true" />+91 8544960313</a>
-          <a href="mailto:projects@bsjbuilders.in"><Mail size={15} aria-hidden="true" />projects@bsjbuilders.in</a>
+          <a href={`mailto:${contactInfo.email}`}><Mail size={15} aria-hidden="true" />{contactInfo.email}</a>
           <p><Clock size={15} aria-hidden="true" /><span>Mon – Sat: 08:30 AM – 07:00 PM IST</span></p>
         </address></div>
       </div>
       <div className="footer-bottom"><p>© {2026} BSJ Builders. All rights reserved.</p>
-        <nav className="footer-legal" aria-label="Request company documents">{["Statutory Compliance", "Safety Mandate", "Privacy Policy"].map(label => <a key={label} href={`mailto:projects@bsjbuilders.in?subject=${encodeURIComponent("Request: " + label)}`} aria-label={`Request ${label} by email`}>{label}</a>)}</nav></div>
+        <nav className="footer-legal" aria-label="Request company documents">{["Statutory Compliance", "Safety Mandate", "Privacy Policy"].map(label => <a key={label} href={`mailto:${contactInfo.email}?subject=${encodeURIComponent("Request: " + label)}`} aria-label={`Request ${label} by email`}>{label}</a>)}</nav></div>
     </Container>
   </footer>;
 }
